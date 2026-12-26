@@ -66,21 +66,33 @@ def test_pay002_cohort_capacity_atomic_enrollment(phase2_setup):
     resp2 = client.post("/cohorts/888/enroll")
     assert resp2.status_code == 409, "Second enrollment should fail with 409"
     assert "full" in resp2.get_json()["message"]
-
+    
 def test_data001_project_submission_atomic_review(phase2_setup):
     client, db_path = phase2_setup
-    
-    from app import create_session
-    import os
-    os.environ["DB_FILE"] = db_path
-    
-    with client.session_transaction() as sess:
-        sess["staff_id"] = 1
-        sess["role"] = "admin"
-        
-    resp1 = client.post("/staff/projects/777/decision", json={"decision": "approved"})
-    assert resp1.status_code in (200, 302, 201), f"First review failed: {resp1.get_data(as_text=True)}"
-    
-    resp2 = client.post("/staff/projects/777/decision", json={"decision": "approved"})
-    assert resp2.status_code == 400, "DATA-001: Second review should be rejected"
+
+    from tests.conftest import login_as_staff
+
+    login_as_staff(
+        client,
+        db_path,
+        email="test_staff99@test.com",
+        password="StaffPass123"
+    )
+
+    resp1 = client.post(
+        "/staff/projects/777/decision",
+        json={"decision": "approved"}
+    )
+    assert resp1.status_code in (200, 302, 201), (
+        f"First review failed: {resp1.get_data(as_text=True)}"
+    )
+
+    resp2 = client.post(
+        "/staff/projects/777/decision",
+        json={"decision": "approved"}
+    )
+    assert resp2.status_code == 400, (
+        "DATA-001: Second review should be rejected"
+    )
     assert "already processed" in resp2.get_json()["message"]
+
