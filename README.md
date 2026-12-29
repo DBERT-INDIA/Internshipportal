@@ -30,7 +30,7 @@ A comprehensive, monolithic Flask-based application designed to manage the end-t
 
 ### 2. Installation
 Clone the repository and set up a virtual environment:
-\\\ash
+```ash
 git clone https://github.com/DBERT-INDIA/Internshipportal.git
 cd Internshipportal
 python -m venv venv
@@ -41,22 +41,22 @@ python -m venv venv
 source venv/bin/activate
 
 pip install -r requirements.txt
-\\\
+```
 
 ### 3. Environment Configuration
 Copy the example environment file and configure your local secrets:
-\\\ash
+```ash
 cp .env.example .env
-\\\
-*Ensure \FLASK_DEBUG=true\ is set in your \.env\ for local development to bypass production security constraints.*
+```
+*Ensure `FLASK_DEBUG=true` is set in your `.env` for local development to bypass production security constraints.*
 
 ### 4. Run the Application
-\\\ash
+```ash
 python app.py
-\\\
-*Note: The SQLite database (\internship.db\) and all required tables/indexes are automatically created on the first run.*
+```
+*Note: The SQLite database (`internship.db`) and all required tables/indexes are automatically created on the first run.*
 
-The application will be available at \http://localhost:5000\.
+The application will be available at `http://localhost:5000`.
 
 ## 🗄️ Project Structure
 
@@ -66,7 +66,7 @@ The application will be available at \http://localhost:5000\.
 * \.env.example\: Template for required environment variables.
 
 ## 🔐 Default Admin Access
-On a fresh database initialization, a default admin account is automatically created using the credentials specified in your \.env\ file (\ADMIN_USERNAME\ and \ADMIN_PASSWORD\).
+On a fresh database initialization, a default admin account is automatically created using the credentials specified in your `.env` file (\ADMIN_USERNAME\ and \ADMIN_PASSWORD\).
 
 ## 🛡️ Security Notes
 * **Production Mode**: Running without `FLASK_DEBUG=true` enforces strict security constraints. You must provide strong environment variables (e.g., `FLASK_SECRET_KEY`, `ADMIN_PASSWORD`) or the application will proactively refuse to start to prevent exposure.
@@ -98,3 +98,7 @@ On a fresh database initialization, a default admin account is automatically cre
 
 - [DBERT Open Source Lab](https://dbert.in/labs/opensource)
 - [Verification Directory](https://dbert.in/verify/directory)
+
+
+## 📖 Local Reproduction & Security Verification
+- See [Local Reproduction & Security Verification Guide](docs/LOCAL_REPRO_GUIDE.md) for `seed_local.py` setup and security boundary checks.
